@@ -1,148 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pro Edit Hubb — Fashion Store</title>
-  <meta name="theme-color" content="#111" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pro Edit Hubb — Trend Kart</title>
+  <meta name="description" content="Pro Edit Hubb — Fashion deals. Flat ₹500 each. Order via Instagram DM." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    /* ---------- root colors ---------- */
     :root{
-      --bg:#0f1115;
-      --card:#161a22;
-      --text:#e9eef5;
-      --muted:#a7b0bd;
-      --accent:#ff4b91;
-      --accent-2:#6ee7ff;
-      --ring: rgba(110,231,255,0.35);
+      --bg:#071022;
+      --card:#0f1724;
+      --muted:#9fb0c8;
+      --accent1: #ff6a88;
+      --accent2: #7b9cff;
+      --accent3: #7bf6c5;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --neon: rgba(255,106,136,0.14);
     }
     *{box-sizing:border-box}
-    html,body{margin:0}
+    html,body{height:100%}
     body{
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: radial-gradient(1200px 600px at 10% -10%, #1b2030 0%, transparent 60%),
-                  radial-gradient(1200px 600px at 110% 10%, #171c28 0%, transparent 60%),
-                  var(--bg);
-      color:var(--text);
-      min-height:100dvh;
+      margin:0; font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial;
+      background:
+        radial-gradient(900px 400px at 10% 10%, rgba(123,156,255,0.06), transparent 15%),
+        radial-gradient(800px 400px at 95% 90%, rgba(123,246,197,0.04), transparent 15%),
+        var(--bg);
+      color:#e6f0fb;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
     }
 
-    /* Header / Hero */
+    /* ---------- container width ---------- */
+    .wrap{max-width:1200px;margin:0 auto;padding:18px;}
+
+    /* ---------- header ---------- */
     header{
-      position:sticky; top:0; z-index:10;
-      backdrop-filter: blur(8px);
-      background: linear-gradient(180deg, rgba(15,17,21,.8), rgba(15,17,21,.3));
-      border-bottom: 1px solid rgba(255,255,255,.06);
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(180deg, rgba(7,16,34,0.75), rgba(7,16,34,0.45));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
     }
-    .nav{
-      max-width:1100px; margin:0 auto; padding:14px 18px;
-      display:flex; align-items:center; justify-content:space-between;
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:42px;height:42px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(123,156,255,0.12);
     }
-    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px}
-    .brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(45deg,var(--accent),#ffb703)}
-    .ig-btn{
-      color:#fff; text-decoration:none; padding:10px 14px; border-radius:12px;
-      background: linear-gradient(135deg, var(--accent), #ff7ab5);
-      box-shadow: 0 8px 20px rgba(255,75,145,.25), inset 0 0 0 1px rgba(255,255,255,.12);
-      font-weight:700; transition:transform .15s ease, box-shadow .2s ease;
-    }
-    .ig-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(255,75,145,.35), inset 0 0 0 1px rgba(255,255,255,.18); }
+    .brand h1{font-size:18px;margin:0;letter-spacing:.6px}
+    nav .links{display:flex;gap:12px;align-items:center}
+    .link{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px}
+    .link:hover{color:#fff;background:var(--glass)}
 
+    .ig{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;
+      background:linear-gradient(90deg,var(--accent1),#ff8fb2);
+      color:white;text-decoration:none;font-weight:800;box-shadow:0 10px 30px rgba(255,100,140,0.12), inset 0 -1px 0 rgba(255,255,255,0.06);
+    }
+    .ig svg{width:18px;height:18px}
+
+    /* ---------- hero ---------- */
     .hero{
-      max-width:1100px; margin:22px auto 8px; padding:0 18px 10px;
-      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin:22px auto 18px;padding:36px;border-radius:18px;overflow:hidden;position:relative;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00)),
+        linear-gradient(135deg, rgba(123,156,255,0.04), rgba(255,106,136,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 20px 50px rgba(2,6,23,0.6), 0 6px 18px rgba(0,0,0,0.6);
+      display:flex;align-items:center;gap:24px;flex-wrap:wrap;
     }
-    .hero h1{margin:6px 0 4px; font-size:clamp(22px, 3.5vw, 34px)}
-    .hero p{margin:0; color:var(--muted)}
-    .badge{
-      display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; letter-spacing:.3px;
-      background: linear-gradient(135deg, rgba(110,231,255,.12), rgba(255,75,145,.12));
-      border:1px solid rgba(255,255,255,.08);
+    .hero-left{flex:1;min-width:220px;padding:6px 12px}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent3),var(--accent2));padding:6px 10px;border-radius:999px;font-weight:700;color:#052022;font-size:12px}
+    .hero h2{font-family:"Roboto Slab",serif;font-size:clamp(24px,4.5vw,42px);margin:12px 0 6px;line-height:1.02}
+    .hero p{color:var(--muted);margin:0 0 12px;max-width:640px}
+
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{
+      padding:12px 16px;border-radius:12px;font-weight:800;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white;text-decoration:none;border:0;box-shadow:0 12px 30px rgba(123,156,255,0.12)
+    }
+    .btn-ghost{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);color:var(--muted);text-decoration:none}
+
+    /* animated badge */
+    .spark{
+      display:inline-block;padding:10px;border-radius:12px;background:linear-gradient(90deg,#7bf6c5, #7b9cff);
+      color:#052022;font-weight:800;margin-left:8px;box-shadow:0 8px 20px rgba(123,246,197,0.06);
     }
 
-    /* Grid */
-    .grid{
-      max-width:1100px; margin:8px auto 40px; padding:0 18px 28px;
-      display:grid; gap:18px;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    }
-
-    /* Card */
+    /* ---------- product grid ---------- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding:22px 0}
     .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
-      border:1px solid rgba(255,255,255,.06);
-      border-radius:18px; overflow:hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      transition: transform .18s ease, box-shadow .25s ease, border-color .2s ease;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:14px;border:1px solid rgba(255,255,255,0.04);
+      overflow:hidden;transition:transform .28s ease,box-shadow .28s ease,border-color .18s ease;position:relative;
     }
-    .card:hover{
-      transform: translateY(-4px);
-      border-color: rgba(110,231,255,.28);
-      box-shadow: 0 16px 40px rgba(0,0,0,.45), 0 0 0 4px var(--ring);
-    }
-    .thumb{
-      aspect-ratio: 4/5; width:100%; object-fit:cover; display:block;
-      background:#0b0d12;
-    }
-    .body{padding:12px 12px 16px; display:flex; flex-direction:column; gap:8px}
-    .title{font-size:15px; font-weight:700; line-height:1.3; min-height:38px}
-    .price{
-      display:flex; align-items:center; justify-content:space-between;
-      font-weight:800;
-    }
-    .price .num{font-size:16px; color:#c8f7ff}
-    .pill{
-      font-size:11px; padding:4px 8px; border-radius:999px;
-      background: rgba(110,231,255,.12); border:1px solid rgba(110,231,255,.24); color:#b6f3ff;
-    }
-    .cta{
-      margin-top:4px;
-      display:flex; gap:10px;
-    }
-    .cta a{
-      flex:1; text-align:center; text-decoration:none; font-weight:800;
-      padding:10px 12px; border-radius:12px;
-      background: linear-gradient(135deg, var(--accent), #ff9ec7);
-      color:#fff;
-      box-shadow: 0 8px 22px rgba(255,75,145,.25);
-      transition: transform .15s ease, box-shadow .2s ease;
-    }
-    .cta a:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255,75,145,.35); }
+    .card:hover{transform:translateY(-10px);box-shadow:0 28px 60px rgba(2,6,23,0.6);border-color:rgba(123,156,255,0.2)}
+    .thumb{width:100%;height:300px;object-fit:cover;display:block;background:#0b0d12}
+    .card-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+    .title{font-weight:700;font-size:15px}
+    .desc{font-size:13px;color:var(--muted);min-height:36px}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-weight:800;color:#ffd6e6;font-size:16px}
+    .stock{background:linear-gradient(90deg,#8ef0c9,#7b9cff);padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;color:#042024}
 
-    /* Footer */
-    footer{
-      text-align:center; color:var(--muted); padding:24px 12px; border-top:1px solid rgba(255,255,255,.06)
+    .cta-row{display:flex;gap:8px;margin-top:6px}
+    .order{
+      flex:1;text-align:center;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:900;
+      color:#0b1020;background:linear-gradient(90deg,#8ef0c9,#7b9cff);box-shadow:0 12px 28px rgba(110,231,255,0.08);
+      transition:transform .12s ease;
+    }
+    .order:hover{transform:translateY(-3px)}
+    .wishlist{
+      width:44px;border-radius:10px;background:var(--glass);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
+      text-decoration:none;border:1px solid rgba(255,255,255,0.03)
     }
 
-    /* Small helper */
-    .sr{position:absolute; left:-9999px}
+    /* shimmer lens on image */
+    .thumb::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(120deg, transparent 10%, rgba(255,255,255,0.02) 40%, transparent 70%);mix-blend-mode:overlay}
+
+    /* small screens tweaks */
+    @media (max-width:640px){
+      .thumb{height:260px}
+      .hero{padding:18px;border-radius:12px}
+      .card{border-radius:12px}
+    }
+
+    /* ---------- subtle entrance animations ---------- */
+    .reveal{opacity:0;transform:translateY(14px) scale(.995);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* footer */
+    footer{padding:24px 18px;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02);margin-top:30px}
+    .made{color:var(--muted);font-weight:600}
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
+  <!-- header -->
   <header>
-    <div class="nav">
-      <div class="brand"><span class="dot" aria-hidden="true"></span> Pro Edit Hubb</div>
-      <a class="ig-btn" target="_blank" href="https://www.instagram.com/pro_edit_hubb?igsh=MTFua2s5Y3g3eDRjZg==">DM on Instagram</a>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">PE</div>
+        <div>
+          <h1>Pro Edit Hubb</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Trend Kart • Flat ₹500 Each</div>
+        </div>
+      </div>
+
+      <nav class="links">
+        <a class="link" href="#products">Products</a>
+        <a class="link" href="#how">How to Order</a>
+        <a class="link" href="#contact">Contact</a>
+        <a class="ig" href="https://www.instagram.com/pro_edit_hubb?igsh=MTFua2s5Y3g3eDRjZg==" target="_blank" rel="noopener"> 
+          <!-- Instagram SVG -->
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" stroke="white" stroke-opacity=".9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="white" stroke-opacity=".9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17.5 6.51h.01" stroke="white" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          DM
+        </a>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div>
-      <span class="badge">FAST • RELIABLE • AFFORDABLE</span>
-      <h1>Premium Fashion — Flat ₹500 Each</h1>
-      <p>Pick any product and tap “DM on Instagram” to order instantly.</p>
+  <!-- hero -->
+  <section class="wrap hero" aria-labelledby="heroHeading">
+    <div class="hero-left">
+      <div class="eyebrow">HOT DROP</div>
+      <h2 id="heroHeading">New Drops • Limited Stock</h2>
+      <p>Premium looks at one fixed price — ₹500. Tap on any item and press "Order on Instagram" to DM us instantly. Fast shipping & reliable service.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#products">Browse Products</a>
+        <a class="btn-ghost" href="https://www.instagram.com/pro_edit_hubb?igsh=MTFua2s5Y3g3eDRjZg==" target="_blank">Message on Instagram</a>
+        <span class="spark">Flat ₹500</span>
+      </div>
+    </div>
+    <div style="flex:0 1 380px;min-width:260px;display:flex;align-items:center;justify-content:center">
+      <div style="width:100%;height:220px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 10px rgba(255,255,255,0.01)">
+        <img src="https://i.ibb.co/wZHkWZK4/Screenshot-20250819-211103-Meesho.png" alt="feature" style="width:86%;height:86%;object-fit:cover;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.6)">
+      </div>
     </div>
   </section>
 
-  <!-- Product Grid -->
-  <main class="grid" id="grid" aria-live="polite"></main>
+  <!-- products grid -->
+  <main class="wrap">
+    <h3 id="products" style="margin:0 0 12px;font-size:18px">🔥 Trending Products</h3>
+    <div class="grid" id="grid" aria-live="polite">
+      <!-- Cards injected by JS -->
+    </div>
 
-  <footer>© 2025 Pro Edit Hubb • Orders via Instagram DM only</footer>
+    <section id="how" style="margin-top:18px;padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)">
+      <h4 style="margin:0 0 8px">How to Order</h4>
+      <ol style="color:var(--muted);margin:0 0 6px 18px">
+        <li>Click any product to view details (tap anywhere on the card).</li>
+        <li>Press <strong>Order on Instagram</strong> to open our Instagram profile.</li>
+        <li>Send a DM with product number (e.g. "Product 4") and your address.</li>
+      </ol>
+      <p style="color:var(--muted);margin-top:10px">We will confirm availability & shipping cost via DM. Payments on delivery / online as discussed.</p>
+    </section>
 
+    <section id="contact" style="margin-top:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:800">Contact</div>
+        <div style="color:var(--muted);margin-top:6px">Instagram: <a href="https://www.instagram.com/pro_edit_hubb?igsh=MTFua2s5Y3g3eDRjZg==" target="_blank" style="color:var(--accent3);text-decoration:none">@pro_edit_hubb</a></div>
+      </div>
+      <div style="color:var(--muted)">© 2025 Pro Edit Hubb</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="padding-top:16px">
+      <div class="made">Made with ❤️ — Pro Edit Hubb</div>
+    </div>
+  </footer>
+
+  <!-- ---------- scripts ---------- -->
   <script>
-    // 🔗 All your product image links (23 total)
+    // Images array (from your links)
     const IMAGES = [
       "https://i.ibb.co/wZHkWZK4/Screenshot-20250819-211103-Meesho.png",
       "https://i.ibb.co/7NkcBZvv/Screenshot-20250819-211050-Meesho.png",
@@ -169,25 +243,92 @@
       "https://i.ibb.co/TByj2Xqz/Screenshot-20250818-222432-Meesho.png"
     ];
 
-    const IG_LINK = "https://www.instagram.com/pro_edit_hubb?igsh=MTFua2s5Y3g3eDRjZg==";
+    const IG_PROFILE = "https://www.instagram.com/pro_edit_hubb?igsh=MTFua2s5Y3g3eDRjZg==";
     const grid = document.getElementById("grid");
 
-    // Auto-create product cards
-    IMAGES.forEach((src, i) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <img class="thumb" loading="lazy" src="${src}" alt="Product ${i+1}">
-        <div class="body">
-          <div class="title">Product ${i+1}</div>
-          <div class="price"><span class="num">₹500</span><span class="pill">In Stock</span></div>
-          <div class="cta">
-            <a target="_blank" href="${IG_LINK}" aria-label="Order Product ${i+1} on Instagram">Order on Instagram</a>
+    // helper: create card html
+    function createCard(src, index){
+      const el = document.createElement("article");
+      el.className = "card reveal";
+      el.innerHTML = `
+        <img class="thumb" loading="lazy" src="${src}" alt="Product ${index+1}">
+        <div class="card-body">
+          <div class="title">Product ${index+1}</div>
+          <div class="desc">Stylish product — check details & DM to order.</div>
+          <div class="price-row">
+            <div class="price">₹500</div>
+            <div class="stock">In Stock</div>
           </div>
-        </div>
-      `;
-      grid.appendChild(card);
+          <div class="cta-row">
+            <a class="order" target="_blank" rel="noopener" href="${IG_PROFILE}">Order on Instagram</a>
+            <a class="wishlist" href="#" title="Quick view (demo)" onclick="quickView(${index});return false;">👁️</a>
+          </div>
+        </div>`;
+      return el;
+    }
+
+    // populate grid
+    IMAGES.forEach((src,i) => grid.appendChild(createCard(src,i)));
+
+    // IntersectionObserver for reveal animations
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          ent.target.classList.add("visible");
+          io.unobserve(ent.target);
+        }
+      })
+    },{threshold:0.12});
+
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Quick view modal (simple)
+    function quickView(i){
+      const src = IMAGES[i];
+      const modal = document.createElement("div");
+      modal.style.position="fixed";
+      modal.style.inset=0;
+      modal.style.background="rgba(2,6,23,0.7)";
+      modal.style.display="flex";
+      modal.style.alignItems="center";
+      modal.style.justifyContent="center";
+      modal.style.zIndex=9999;
+      modal.innerHTML = `
+        <div style="max-width:920px;width:95%;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.7)">
+          <div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap">
+            <img src="${src}" style="width:48%;height:420px;object-fit:cover;background:#000" alt="quick">
+            <div style="padding:18px;width:52%;display:flex;flex-direction:column;gap:10px">
+              <h3 style="margin:0">Product ${i+1}</h3>
+              <div style="font-weight:800;color:#ffd6e6">₹500</div>
+              <p style="color:var(--muted);margin:0 0 8px">DM on Instagram to order. Send product number and your address.</p>
+              <div style="margin-top:auto;display:flex;gap:8px">
+                <a style="flex:1;padding:10px 12px;border-radius:10px;text-align:center;background:linear-gradient(90deg,#7bf6c5,#7b9cff);color:#031018;font-weight:800;text-decoration:none" href="${IG_PROFILE}" target="_blank">Order on Instagram</a>
+                <button style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);color:var(--muted);border:0;cursor:pointer" onclick="document.body.removeChild(this.closest('div').parentNode)">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      modal.addEventListener("click", (e)=>{ if(e.target===modal) document.body.removeChild(modal); });
+      document.body.appendChild(modal);
+    }
+
+    // small UX: enable card tap for quickView on mobile
+    document.querySelectorAll(".card").forEach((c, idx) => {
+      c.addEventListener("click", (e)=>{
+        // if click is on link/button, ignore
+        if(e.target.closest("a")) return;
+        quickView(idx);
+      });
     });
+
+    // prefetch images for snappy feel (light)
+    IMAGES.slice(0,6).forEach(s=>{
+      const i=new Image(); i.src=s;
+    });
+
+    // slight entrance when page loads
+    window.addEventListener("load", ()=>{ document.querySelectorAll(".reveal").forEach((el,i)=> setTimeout(()=>el.classList.add("visible"), i*80)); });
+
   </script>
 </body>
 </html>
